@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //parent
+      class Kisi {
+        constructor(ad, dogumYili) {
+          console.log("kisi constructor");
+          this.ad = ad;
+          this.dogumYili = dogumYili;
+        }
+
+        yasHesapla() {
+          let tarih = new Date().getFullYear();
+          return tarih - this.dogumYili;
+        }
+
+        kendiniTanıt() {
+          return `benim adım ${this.ad} `;
+        }
+      }
+      //child
+      class Ogrenci extends Kisi {
+        constructor(ad, dogumYili, okulNo) {
+          console.log("ogrenci constructor");
+          super(ad, dogumYili);
+          this.okulNo = okulNo;
+        }
+        dersCalis() {
+          return `${this.ad} ders çalışıyor`;
+        }
+
+        kendiniTanıt() {
+          return `benim adım ${this.ad} ve okul numaram ${this.okulNo}`;
+        }
+      }
+
+      class Ogretmen extends Kisi {
+        constructor(ad, dogumYili, brans) {
+          super(ad, dogumYili);
+          this.brans = brans;
+        }
+        dersAnlat() {
+          return `${this.ad} ders anlatıyor`;
+        }
+
+        kendiniTanıt() {
+          return `benim adım ${this.ad} ve branşım ${this.brans}`;
+        }
+      }
+
+      let kisi = new Kisi("Kubi", 2002);
+      let ogrenci = new Ogrenci("Kadir", 2005, 210404047);
+      let ogretmen = new Ogretmen("Sadık", 1970, "web yazılım");
+
+      //   console.log(kisi.yasHesapla());
+      //   console.log(ogrenci.yasHesapla());
+      //   console.log(ogrenci.dersCalis());
+
+      //   console.log(kisi.kendiniTanıt());
+      //   console.log(ogrenci.kendiniTanıt());
+
+      console.log(ogretmen.dersAnlat());
+      console.log(ogretmen.kendiniTanıt());
+    </script>
+  </body>
+</html>
